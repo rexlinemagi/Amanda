@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amanda Universe 🌸</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+
+  <!-- LANDING PORTAL -->
+  <section id="portal" class="page">
+    <div class="card portal-card">
+      <h1 class="portal-title">Hey Beautiful 👀</h1>
+      <p class="portal-sub">I made something for you</p>
+      <button onclick="enterPortal()">Enter Chaos Portal ✨</button>
+    </div>
+  </section>
+
+
+  <!-- MAIN HUB -->
+  <section id="hub" class="page hidden">
+    <div class="card">
+      <h2>HEYYYYYYY CUTIEEEEEEE</h2>
+      <p class="sub">Pick a little chaos 🌪️</p>
+      <div class="hub-buttons">
+        <button onclick="openPage('flowers')">🌸 Flower Garden</button>
+        <button onclick="openPage('memories')">📸 Memory Wall</button>
+        <button onclick="openPage('letters')">💌 Secret Letters</button>
+        <button onclick="openPage('validation')">✨ Validate Me</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FLOWER GARDEN -->
+  <section id="flowers" class="page hidden">
+    <div class="card">
+      <h2>Amanda's Flower Garden</h2>
+      <p class="sub">E-flowers for whenever you please, 'cause I'm too broke ma 💸</p>
+      <button onclick="growFlower()">Grow Flower 🌸</button>
+      <p id="flowerCounter" class="counter">Flowers grown: 0</p>
+      <div id="flowerField"></div>
+      <br>
+      <button class="btn-back" onclick="openPage('hub')">← Back</button>
+    </div>
+  </section>
+
+
+  <!-- MEMORY WALL -->
+  <section id="memories" class="page hidden">
+    <div class="card memory-card-outer">
+      <h2>Memory Wall</h2>
+      <p class="sub">Cause we cutesssss 🥹</p>
+      <p class="hint"><i>Hover each card to flip it 👀</i></p>
+      <div class="memory-grid">
+
+        <div class="memory-card">
+          <div class="memory-inner">
+            <div class="memory-front">
+              <img src="assets/images/memory1.jpg" alt="Memory 1">
+            </div>
+            <div class="memory-back">
+              <p>Very traditional girls we are *ahem*</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="memory-card">
+          <div class="memory-inner">
+            <div class="memory-front">
+              <img src="assets/images/memory2.jpg" alt="Memory 2">
+            </div>
+            <div class="memory-back">
+              <p>WE MATCHY MATCHY 👯</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="memory-card">
+          <div class="memory-inner">
+            <div class="memory-front">
+              <img src="assets/images/memory3.jpg" alt="Memory 3">
+            </div>
+            <div class="memory-back">
+              <p>CAROLSSSSSS 🕺🏻🕺🏻🕺🏻</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="memory-card">
+          <div class="memory-inner">
+            <div class="memory-front">
+              <img src="assets/images/memory4.jpg" alt="Memory 4">
+            </div>
+            <div class="memory-back">
+              <p>Well hello there, Air Hostess madam 😏</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="memory-card memory-card">
+          <div class="memory-inner">
+            <div class="memory-front">
+              <img src="assets/images/memory5.jpg" alt="Memory 5">
+            </div>
+            <div class="memory-back">
+              <p>Really cute pic even though all 3 of us look so tired 😂</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="memory-card memory-card">
+          <div class="memory-inner">
+            <div class="memory-front">
+              <img src="assets/images/memory6.jpeg" alt="Memory 6">
+            </div>
+            <div class="memory-back">
+              <p>Me and THE REAL LIFE FAIRY OH MY GWASHHHHHH 😩😩😩</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <br>
+      <button class="btn-back" onclick="openPage('hub')">← Back</button>
+    </div>
+  </section>
+
+
+  <!-- LETTERS -->
+  <section id="letters" class="page hidden">
+    <div class="card">
+      <h2>Secret Letters</h2>
+      <p class="sub">Open only when necessary 🫶</p>
+      <div class="letter-buttons">
+        <button onclick="openLetter(0)">😢 When you're sad</button>
+        <button onclick="openLetter(1)">🥺 When you miss me</button>
+        <button onclick="openLetter(2)">🌙 When you can't sleep</button>
+        <button onclick="openLetter(3)">💛 Just because</button>
+      </div>
+      <div id="letterContent" class="letter-display hidden-content"></div>
+      <br>
+      <button class="btn-back" onclick="openPage('hub')">← Back</button>
+    </div>
+  </section>
+
+
+  <!-- VALIDATION -->
+  <section id="validation" class="page hidden">
+    <div class="card">
+      <h2>Validation Generator</h2>
+      <p class="sub">Press when you need emotional support 💗</p>
+      <button onclick="generateValidation()">Give me validation 🌟</button>
+      <div id="validationText" class="validation-display hidden-content"></div>
+      <br>
+      <button class="btn-back" onclick="openPage('hub')">← Back</button>
+    </div>
+  </section>
+
+
+  <!-- CAKE PAGE -->
+  <section id="cake" class="page hidden">
+    <div class="card">
+      <h1 class="portal-title">HAPPY BIRTHDAY BABYGIRLLLL 🎂</h1>
+      <p class="sub">Cut the cake!!</p>
+
+      <div class="cake-wrapper">
+        <svg id="cakeSVG" viewBox="0 0 320 320" onclick="cutTheCake()">
+
+          <!-- Shadow -->
+          <ellipse cx="160" cy="285" rx="115" ry="14" fill="rgba(255,107,157,0.18)"/>
+
+          <!-- Bottom tier -->
+          <rect x="45" y="200" width="230" height="78" rx="14" fill="#FF6B9D"/>
+          <rect x="45" y="200" width="230" height="16" rx="6" fill="rgba(255,255,255,0.25)"/>
+          <!-- frosting drips bottom -->
+          <ellipse cx="80"  cy="200" rx="13" ry="9" fill="#fff0f7"/>
+          <ellipse cx="115" cy="203" rx="11" ry="8" fill="#fff0f7"/>
+          <ellipse cx="160" cy="200" rx="14" ry="10" fill="#fff0f7"/>
+          <ellipse cx="205" cy="203" rx="11" ry="8" fill="#fff0f7"/>
+          <ellipse cx="240" cy="200" rx="13" ry="9" fill="#fff0f7"/>
+
+          <!-- Middle tier -->
+          <rect x="75" y="142" width="170" height="62" rx="12" fill="#C77DFF"/>
+          <rect x="75" y="142" width="170" height="14" rx="5" fill="rgba(255,255,255,0.22)"/>
+          <!-- frosting drips middle -->
+          <ellipse cx="100" cy="142" rx="11" ry="8" fill="#f5e8ff"/>
+          <ellipse cx="135" cy="145" rx="10" ry="7" fill="#f5e8ff"/>
+          <ellipse cx="160" cy="142" rx="12" ry="9" fill="#f5e8ff"/>
+          <ellipse cx="185" cy="145" rx="10" ry="7" fill="#f5e8ff"/>
+          <ellipse cx="220" cy="142" rx="11" ry="8" fill="#f5e8ff"/>
+
+          <!-- Top tier -->
+          <rect x="105" y="96"  width="110" height="50" rx="10" fill="#FFE66D"/>
+          <rect x="105" y="96"  width="110" height="12" rx="4" fill="rgba(255,255,255,0.3)"/>
+          <!-- frosting drips top -->
+          <ellipse cx="125" cy="96"  rx="10" ry="7"  fill="#fffacd"/>
+          <ellipse cx="160" cy="94"  rx="12" ry="8"  fill="#fffacd"/>
+          <ellipse cx="195" cy="96"  rx="10" ry="7"  fill="#fffacd"/>
+
+          <!-- Sprinkles bottom tier -->
+          <rect x="65"  y="218" width="6" height="3" rx="2" fill="#FFE66D" transform="rotate(30 65 218)"/>
+          <rect x="200" y="230" width="6" height="3" rx="2" fill="#fff"    transform="rotate(-20 200 230)"/>
+          <rect x="130" y="240" width="5" height="3" rx="2" fill="#b3e5ff" transform="rotate(10 130 240)"/>
+          <rect x="250" y="218" width="6" height="3" rx="2" fill="#FFB3CC" transform="rotate(-35 250 218)"/>
+
+          <!-- Sprinkles middle tier -->
+          <rect x="90"  y="158" width="5" height="3" rx="2" fill="#FFE66D" transform="rotate(45 90 158)"/>
+          <rect x="220" y="165" width="5" height="3" rx="2" fill="#FFB3CC" transform="rotate(-25 220 165)"/>
+          <rect x="155" y="172" width="6" height="3" rx="2" fill="#fff"    transform="rotate(15 155 172)"/>
+
+          <!-- Candles -->
+          <!-- candle 1 -->
+          <rect x="120" y="72" width="10" height="26" rx="4" fill="#ff9f43"/>
+          <ellipse cx="125" cy="72" rx="5" ry="4" fill="#ffcc70"/>
+          <ellipse cx="125" cy="64" rx="4" ry="8" fill="#ffe259" opacity="0.85"/>
+          <ellipse cx="125" cy="60" rx="2.5" ry="5" fill="#fff" opacity="0.6"/>
+
+          <!-- candle 2 -->
+          <rect x="155" y="66" width="10" height="32" rx="4" fill="#ff6bab"/>
+          <ellipse cx="160" cy="66" rx="5" ry="4" fill="#ffb3cc"/>
+          <ellipse cx="160" cy="57" rx="4" ry="9" fill="#ffe259" opacity="0.85"/>
+          <ellipse cx="160" cy="53" rx="2.5" ry="5.5" fill="#fff" opacity="0.6"/>
+
+          <!-- candle 3 -->
+          <rect x="190" y="70" width="10" height="28" rx="4" fill="#c77dff"/>
+          <ellipse cx="195" cy="70" rx="5" ry="4" fill="#d4aaff"/>
+          <ellipse cx="195" cy="62" rx="4" ry="8" fill="#ffe259" opacity="0.85"/>
+          <ellipse cx="195" cy="58" rx="2.5" ry="5" fill="#fff" opacity="0.6"/>
+
+          <!-- Cut line (hidden by default, shown on cut) -->
+          <line id="cutLine" x1="160" y1="55" x2="160" y2="280"
+                stroke="white" stroke-width="3" stroke-dasharray="8 5"
+                opacity="0" style="transition: opacity 0.4s;"/>
+
+        </svg>
+      </div>
+
+      <button class="btn-cut" onclick="cutTheCake()">✂️ Cut the Cake!</button>
+      <br><br>
+      <button class="btn-back" onclick="openPage('hub')">← Back</button>
+    </div>
+  </section>
+
+
+
+  <!-- SECRET PAGE (unlocks after visiting all sections) -->
+  <section id="secret" class="page hidden">
+    <div class="card secret-card">
+      <div class="secret-stars">&#127775;&#127775;&#127775;</div>
+      <h2>You found it.</h2>
+      <p class="sub">You actually went everywhere. Of course you did.</p>
+      <div class="secret-message">
+        <p>Okay so here's the thing.</p>
+        <p>I built this whole website because you deserve alllll the nice things in the world.</p>
+        <p>But also because I wanted you to know (in a permanent, coded, lives-on-a-server kind of way), that you are one of the best people I have ever met in my entire life.</p>
+        <p>You're BEAUTIFUL inside-out in a way that's actually rare. You're kind in a way that feels effortless even though I know it isn't. And you show up for people in a way that not enough people do (I cri).</p>
+        <p>I'm really glad you exist. I'm really glad I know you. I'm really glad God brought you into my life and has kept you in a high place in my heart. And I really reallyyy hope this silly little website made you smile at least once. I LOVE LOVE LOVEEEEEEE YOU AND WILL ALWAYS BE HERE FOR YOU : ).</p>
+        <p class="secret-sign">Love,<br>Magiiii &#128149;</p>
+      </div>
+      <button class="btn-back" onclick="openPage('hub')">&#8592; Back to hub</button>
+    </div>
+  </section>
+
+
+  <!-- Scripts — tracker first so logInteraction is always available -->
+  <script src="js/tracker.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/birthdayCheck.js"></script>
+  <script src="js/flowerGarden.js"></script>
+  <script src="js/letters.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/cake.js"></script>
+  <script src="js/memoryWall.js"></script>
+
+</body>
+</html>
